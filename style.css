@@ -1,0 +1,59 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#game-board{
+    --ceil--size: 15vmin;
+    --ceil--gap: 2vmin;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, var(--ceil--size));
+    grid-template-rows: repeat(4, var(--ceil--size));
+    gap: var(--ceil--gap);
+    border-radius: 1vmin;
+}
+
+.cell{
+    background-color: #444;
+    border-radius: 1vmin;
+    
+}
+
+.tile{
+    --y: 1;
+    --x: 2;
+    position: absolute;
+    top: calc(var(--y) * (var(--ceil--size) + var(--ceil--gap)));
+    left: calc(var(--x) * (var(--ceil--size) + var(--ceil--gap)));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 15vmin;
+    height: 15vmin;
+    border-radius: 1vmin;
+    font-size: 6.5vmin;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    background-color: hsl(240, 60%, var(--bg-lightness));
+    color: hsl(240, 60%, var(--text-lightness));
+    transition: all 50ms;
+    animation: show 200ms ;
+} 
+    
+@keyframes show {
+   0%{
+    opacity: 0.5;
+    transform: scale(0);
+   }
+}
+
